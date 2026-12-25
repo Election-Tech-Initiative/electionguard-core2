@@ -96,7 +96,7 @@ namespace electionguard
             if (_instance.logger != nullptr)
                 return _instance;
 
-            auto console = spdlog::stdout_logger_mt("console");
+            auto console = spdlog::get("console"); if (!console) { console = spdlog::stdout_logger_mt("console"); }
 #if LOG_DEBUG
             console->set_level(spdlog::level::debug);
 #elif LOG_TRACE
