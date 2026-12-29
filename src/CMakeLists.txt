@@ -4,7 +4,10 @@ cmake_minimum_required(VERSION 3.14...3.16 FATAL_ERROR)
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../cmake")
 
 # ---- Dependencies ----
-include(../cmake/CPM.cmake)
+if(NOT COMMAND CPMAddPackage)
+    include(../cmake/CPM.cmake)
+endif()
+
 
 CPMAddPackage(
     NAME date
