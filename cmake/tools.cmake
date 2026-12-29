@@ -20,7 +20,10 @@ function(use_valgrind TARGET_NAME)
 endfunction()
 
 # ---- Dependencies ----
-include(cmake/CPM.cmake)
+if(NOT COMMAND CPMAddPackage)
+    include(cmake/CPM.cmake)
+endif()
+
 
 CPMAddPackage(
     NAME StableCoder-cmake-scripts
