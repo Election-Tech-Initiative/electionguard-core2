@@ -5,7 +5,6 @@
 
 #include <chrono>
 #include <cmath>
-#include <codecvt>
 #include <cstring>
 #include <electionguard/export.h>
 #include <iomanip>
@@ -27,7 +26,6 @@ using std::string;
 using std::stringstream;
 using std::uppercase;
 using std::vector;
-using std::wstring;
 using std::chrono::system_clock;
 
 using electionguard::Log;
@@ -228,22 +226,6 @@ namespace electionguard
     string hacl_to_hex_256(uint64_t *data);
 
     string hacl_to_hex_4096(uint64_t *data);
-
-    inline wstring stringToWideString(const std::string &str)
-    {
-        using convert_typeX = std::codecvt_utf8<wchar_t>;
-        std::wstring_convert<convert_typeX, wchar_t> converterX;
-
-        return converterX.from_bytes(str);
-    }
-
-    inline string wideStringToString(const std::wstring &wstr)
-    {
-        using convert_typeX = std::codecvt_utf8<wchar_t>;
-        std::wstring_convert<convert_typeX, wchar_t> converterX;
-
-        return converterX.to_bytes(wstr);
-    }
 
     template <typename T> inline string concat(const std::vector<T> &vec, std::size_t maxLength)
     {
