@@ -7,7 +7,6 @@
 #include "log.hpp"
 
 #include <chrono>
-#include <codecvt>
 #include <iomanip>
 #include <iostream>
 #include <sstream>
