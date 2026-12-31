@@ -103,29 +103,6 @@ jobs:
             build/libs/Darwin/arm64/Release/libs/hacl/*.a
             build/libs/Darwin/arm64/Release/libs/hacl/*.dylib
 
-  macos_build_x64:
-    name: MacOS Build (x64)
-    runs-on: macos-15-intel
-    env:
-      compiler_version: 16.4
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-      - name: Setup Compiler
-        run: sudo xcode-select -switch /Applications/Xcode_${{ env.compiler_version }}.app
-      - name: Configure Environment
-        run: make environment
-      - name: Build
-        run: make build-x64
-      - name: Upload Library (x64)
-        uses: actions/upload-artifact@v4
-        with:
-          name: osx-x64
-          path: |
-            build/libs/Darwin/x64/Release/src/*.dylib
-            build/libs/Darwin/x64/Release/libs/hacl/*.a
-            build/libs/Darwin/x64/Release/libs/hacl/*.dylib
-
   wasm_build:
     name: WASM Build
     runs-on: ubuntu-24.04
@@ -212,7 +189,6 @@ jobs:
         linux_build_x64,
         maccatalyst_build_arm64,
         macos_build_arm64,
-        macos_build_x64,
         windows_build_x64,
         windows_build_x86,
       ]
